@@ -97,11 +97,4 @@ If you already have `creditcard.csv`, set `CREDITCARD_CSV=/path/to/creditcard.cs
 notebooks/fraud_detection_cost_and_capacity.ipynb   the full analysis, with outputs
 reports/figures/                                    charts saved by the notebook
 reports/metrics.json                                every number in this README, written by the notebook
-DOCUMENTATION.md                                    step-by-step walkthrough (Arabic)
 ```
-
-## Next steps
-- Choose the model and the decision rule together, with cross-validation on train + validation, to reduce noise.
-- Calibrate the scores (`CalibratedClassifierCV`) so `risk x Amount` is a real expected loss and `T = review cost` can be used directly.
-- Train on day 1 and test on day 2 to check the result holds over time.
-- Try gradient boosting (e.g. LightGBM) and compare on money lost, not only PR-AUC.

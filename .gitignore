@@ -1,0 +1,12 @@
+# Data is downloaded by the notebook (kagglehub). Never commit it.
+data/
+*.csv
+*.zip
+
+# Local virtual environment
+.venv/
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc

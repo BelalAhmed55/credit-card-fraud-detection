@@ -1,0 +1,514 @@
+{
+  "review_cost": 5.0,
+  "duplicates_dropped": 1081,
+  "split": {
+    "train": {
+      "rows": 170235,
+      "fraud": 284,
+      "fraud money": 31642.69
+    },
+    "validation": {
+      "rows": 56745,
+      "fraud": 94,
+      "fraud money": 13975.64
+    },
+    "test": {
+      "rows": 56746,
+      "fraud": 95,
+      "fraud money": 12973.06
+    }
+  },
+  "validation": {
+    "LR": {
+      "PR-AUC": 0.6956,
+      "precision@0.5": 0.8421,
+      "recall@0.5": 0.5106,
+      "F1@0.5": 0.6358,
+      "TP@0.5": 48,
+      "FP@0.5": 9,
+      "FN@0.5": 46,
+      "best F1": 0.7553,
+      "min total loss": 4861.13,
+      "fit seconds": 0.3614
+    },
+    "LR_weighted": {
+      "PR-AUC": 0.6971,
+      "precision@0.5": 0.0521,
+      "recall@0.5": 0.8723,
+      "F1@0.5": 0.0983,
+      "TP@0.5": 82,
+      "FP@0.5": 1493,
+      "FN@0.5": 12,
+      "best F1": 0.7955,
+      "min total loss": 4715.37,
+      "fit seconds": 0.6891
+    },
+    "LR_SMOTE": {
+      "PR-AUC": 0.6908,
+      "precision@0.5": 0.3551,
+      "recall@0.5": 0.8085,
+      "F1@0.5": 0.4935,
+      "TP@0.5": 76,
+      "FP@0.5": 138,
+      "FN@0.5": 18,
+      "best F1": 0.7717,
+      "min total loss": 4794.99,
+      "fit seconds": 0.587
+    },
+    "RF": {
+      "PR-AUC": 0.7757,
+      "precision@0.5": 0.9315,
+      "recall@0.5": 0.7234,
+      "F1@0.5": 0.8144,
+      "TP@0.5": 68,
+      "FP@0.5": 5,
+      "FN@0.5": 26,
+      "best F1": 0.8353,
+      "min total loss": 4694.69,
+      "fit seconds": 43.7726
+    },
+    "RF_weighted": {
+      "PR-AUC": 0.795,
+      "precision@0.5": 0.9324,
+      "recall@0.5": 0.734,
+      "F1@0.5": 0.8214,
+      "TP@0.5": 69,
+      "FP@0.5": 5,
+      "FN@0.5": 25,
+      "best F1": 0.8391,
+      "min total loss": 4690.69,
+      "fit seconds": 25.0535
+    },
+    "RF_SMOTE": {
+      "PR-AUC": 0.7994,
+      "precision@0.5": 0.8902,
+      "recall@0.5": 0.7766,
+      "F1@0.5": 0.8295,
+      "TP@0.5": 73,
+      "FP@0.5": 9,
+      "FN@0.5": 21,
+      "best F1": 0.8488,
+      "min total loss": 4663.13,
+      "fit seconds": 42.3902
+    }
+  },
+  "chosen_model": "RF_SMOTE",
+  "best_lr": "LR_weighted",
+  "validation_threshold_compare": {
+    "default 0.5": {
+      "threshold": 0.5,
+      "alerts": 82.0,
+      "tp": 73.0,
+      "fp": 9.0,
+      "fn": 21.0,
+      "precision": 0.8902,
+      "recall": 0.7766,
+      "f1": 0.8295,
+      "money_missed": 4313.93,
+      "review_cost": 410.0,
+      "total_loss": 4723.93
+    },
+    "best F1": {
+      "threshold": 0.5648,
+      "alerts": 78.0,
+      "tp": 73.0,
+      "fp": 5.0,
+      "fn": 21.0,
+      "precision": 0.9359,
+      "recall": 0.7766,
+      "f1": 0.8488,
+      "money_missed": 4313.93,
+      "review_cost": 390.0,
+      "total_loss": 4703.93
+    },
+    "lowest total loss": {
+      "threshold": 0.7396,
+      "alerts": 69.0,
+      "tp": 66.0,
+      "fp": 3.0,
+      "fn": 28.0,
+      "precision": 0.9565,
+      "recall": 0.7021,
+      "f1": 0.8098,
+      "money_missed": 4318.13,
+      "review_cost": 345.0,
+      "total_loss": 4663.13
+    },
+    "expected-loss rule (score x Amount >= T)": {
+      "threshold": 20.3505,
+      "alerts": 341.0,
+      "tp": 41.0,
+      "fp": 300.0,
+      "fn": 53.0,
+      "precision": 0.1202,
+      "recall": 0.4362,
+      "f1": 0.1885,
+      "money_missed": 1677.57,
+      "review_cost": 1705.0,
+      "total_loss": 3382.57
+    }
+  },
+  "sensitivity": {
+    "2.0": {
+      "risk rule: threshold": 0.7396,
+      "risk rule: alerts": 69.0,
+      "risk rule: loss": 4456.13,
+      "EL rule: T": 13.2141,
+      "EL rule: alerts": 505.0,
+      "EL rule: fraud caught": 46.0,
+      "EL rule: loss": 2086.25
+    },
+    "5.0": {
+      "risk rule: threshold": 0.7396,
+      "risk rule: alerts": 69.0,
+      "risk rule: loss": 4663.13,
+      "EL rule: T": 20.3505,
+      "EL rule: alerts": 341.0,
+      "EL rule: fraud caught": 41.0,
+      "EL rule: loss": 3382.57
+    },
+    "10.0": {
+      "risk rule: threshold": 0.7396,
+      "risk rule: alerts": 69.0,
+      "risk rule: loss": 5008.13,
+      "EL rule: T": 29.585,
+      "EL rule: alerts": 220.0,
+      "EL rule: fraud caught": 39.0,
+      "EL rule: loss": 4542.17
+    },
+    "20.0": {
+      "risk rule: threshold": 0.7396,
+      "risk rule: alerts": 69.0,
+      "risk rule: loss": 5698.13,
+      "EL rule: T": 97.7736,
+      "EL rule: alerts": 58.0,
+      "EL rule: fraud caught": 27.0,
+      "EL rule: loss": 6292.67
+    }
+  },
+  "expected_loss_rule_validation": {
+    "LR": {
+      "T": 16.1774,
+      "alerts": 56.0,
+      "fraud caught": 36.0,
+      "recall": 0.383,
+      "precision": 0.6429,
+      "total loss": 4885.93,
+      "loss with risk threshold": 4861.13
+    },
+    "LR_weighted": {
+      "T": 99.99,
+      "alerts": 781.0,
+      "fraud caught": 29.0,
+      "recall": 0.3085,
+      "precision": 0.0371,
+      "total loss": 7883.47,
+      "loss with risk threshold": 4715.37
+    },
+    "LR_SMOTE": {
+      "T": 75.5674,
+      "alerts": 194.0,
+      "fraud caught": 32.0,
+      "recall": 0.3404,
+      "precision": 0.1649,
+      "total loss": 5702.18,
+      "loss with risk threshold": 4794.99
+    },
+    "RF": {
+      "T": 43.7707,
+      "alerts": 67.0,
+      "fraud caught": 35.0,
+      "recall": 0.3723,
+      "precision": 0.5224,
+      "total loss": 4902.02,
+      "loss with risk threshold": 4694.69
+    },
+    "RF_weighted": {
+      "T": 9.5066,
+      "alerts": 143.0,
+      "fraud caught": 46.0,
+      "recall": 0.4894,
+      "precision": 0.3217,
+      "total loss": 2300.45,
+      "loss with risk threshold": 4690.69
+    },
+    "RF_SMOTE": {
+      "T": 20.3505,
+      "alerts": 341.0,
+      "fraud caught": 41.0,
+      "recall": 0.4362,
+      "precision": 0.1202,
+      "total loss": 3382.57,
+      "loss with risk threshold": 4663.13
+    }
+  },
+  "test": {
+    "RF_SMOTE | best-F1 threshold": {
+      "threshold": 0.5648,
+      "alerts": 77.0,
+      "tp": 74.0,
+      "fp": 3.0,
+      "fn": 21.0,
+      "tn": 56648.0,
+      "precision": 0.961,
+      "recall": 0.7789,
+      "f1": 0.8605,
+      "money_caught": 8148.69,
+      "money_missed": 4824.37,
+      "review_cost": 385.0,
+      "total_loss": 5209.37,
+      "PR-AUC": 0.8593,
+      "saved vs no model": 7763.69
+    },
+    "RF_SMOTE | lowest-loss threshold": {
+      "threshold": 0.7396,
+      "alerts": 71.0,
+      "tp": 69.0,
+      "fp": 2.0,
+      "fn": 26.0,
+      "tn": 56649.0,
+      "precision": 0.9718,
+      "recall": 0.7263,
+      "f1": 0.8313,
+      "money_caught": 7775.73,
+      "money_missed": 5197.33,
+      "review_cost": 355.0,
+      "total_loss": 5552.33,
+      "PR-AUC": 0.8593,
+      "saved vs no model": 7420.73
+    },
+    "RF_SMOTE | expected-loss rule": {
+      "threshold": 20.3505,
+      "alerts": 315.0,
+      "tp": 37.0,
+      "fp": 278.0,
+      "fn": 58.0,
+      "tn": 56373.0,
+      "precision": 0.1175,
+      "recall": 0.3895,
+      "f1": 0.1805,
+      "money_caught": 11546.55,
+      "money_missed": 1426.51,
+      "review_cost": 1575.0,
+      "total_loss": 3001.51,
+      "PR-AUC": 0.8593,
+      "saved vs no model": 9971.55
+    },
+    "LR_weighted | best-F1 threshold": {
+      "threshold": 1.0,
+      "alerts": 80.0,
+      "tp": 71.0,
+      "fp": 9.0,
+      "fn": 24.0,
+      "tn": 56642.0,
+      "precision": 0.8875,
+      "recall": 0.7474,
+      "f1": 0.8114,
+      "money_caught": 9943.46,
+      "money_missed": 3029.6,
+      "review_cost": 400.0,
+      "total_loss": 3429.6,
+      "PR-AUC": 0.7297,
+      "saved vs no model": 9543.46
+    },
+    "LR_weighted | lowest-loss threshold": {
+      "threshold": 1.0,
+      "alerts": 79.0,
+      "tp": 70.0,
+      "fp": 9.0,
+      "fn": 25.0,
+      "tn": 56642.0,
+      "precision": 0.8861,
+      "recall": 0.7368,
+      "f1": 0.8046,
+      "money_caught": 9703.53,
+      "money_missed": 3269.53,
+      "review_cost": 395.0,
+      "total_loss": 3664.53,
+      "PR-AUC": 0.7297,
+      "saved vs no model": 9308.53
+    },
+    "LR_weighted | expected-loss rule": {
+      "threshold": 99.99,
+      "alerts": 773.0,
+      "tp": 26.0,
+      "fp": 747.0,
+      "fn": 69.0,
+      "tn": 55904.0,
+      "precision": 0.0336,
+      "recall": 0.2737,
+      "f1": 0.0599,
+      "money_caught": 10846.75,
+      "money_missed": 2126.31,
+      "review_cost": 3865.0,
+      "total_loss": 5991.31,
+      "PR-AUC": 0.7297,
+      "saved vs no model": 6981.75
+    }
+  },
+  "no_model_loss_test": 12973.06,
+  "capacity": [
+    {
+      "ranking": "Largest amount first",
+      "K": 25,
+      "fraud caught": 0,
+      "% of fraud": 0.0,
+      "fraud money caught": 0.0,
+      "% of fraud money": 0.0,
+      "precision@K": 0.0
+    },
+    {
+      "ranking": "Largest amount first",
+      "K": 50,
+      "fraud caught": 0,
+      "% of fraud": 0.0,
+      "fraud money caught": 0.0,
+      "% of fraud money": 0.0,
+      "precision@K": 0.0
+    },
+    {
+      "ranking": "Largest amount first",
+      "K": 100,
+      "fraud caught": 0,
+      "% of fraud": 0.0,
+      "fraud money caught": 0.0,
+      "% of fraud money": 0.0,
+      "precision@K": 0.0
+    },
+    {
+      "ranking": "Largest amount first",
+      "K": 200,
+      "fraud caught": 1,
+      "% of fraud": 0.010526315789473684,
+      "fraud money caught": 1809.68,
+      "% of fraud money": 0.13949523088615945,
+      "precision@K": 0.005
+    },
+    {
+      "ranking": "Largest amount first",
+      "K": 500,
+      "fraud caught": 3,
+      "% of fraud": 0.031578947368421054,
+      "fraud money caught": 4566.09,
+      "% of fraud money": 0.3519670763875292,
+      "precision@K": 0.006
+    },
+    {
+      "ranking": "Largest amount first",
+      "K": 1000,
+      "fraud caught": 5,
+      "% of fraud": 0.05263157894736842,
+      "fraud money caught": 6465.6,
+      "% of fraud money": 0.49838665665617826,
+      "precision@K": 0.005
+    },
+    {
+      "ranking": "Model risk score",
+      "K": 25,
+      "fraud caught": 25,
+      "% of fraud": 0.2631578947368421,
+      "fraud money caught": 925.7500000000001,
+      "% of fraud money": 0.07135941713057675,
+      "precision@K": 1.0
+    },
+    {
+      "ranking": "Model risk score",
+      "K": 50,
+      "fraud caught": 48,
+      "% of fraud": 0.5052631578947369,
+      "fraud money caught": 2716.51,
+      "% of fraud money": 0.20939624113354907,
+      "precision@K": 0.96
+    },
+    {
+      "ranking": "Model risk score",
+      "K": 100,
+      "fraud caught": 80,
+      "% of fraud": 0.8421052631578947,
+      "fraud money caught": 10491.560000000001,
+      "% of fraud money": 0.8087189915100986,
+      "precision@K": 0.8
+    },
+    {
+      "ranking": "Model risk score",
+      "K": 200,
+      "fraud caught": 85,
+      "% of fraud": 0.8947368421052632,
+      "fraud money caught": 11238.600000000002,
+      "% of fraud money": 0.8663029385511206,
+      "precision@K": 0.425
+    },
+    {
+      "ranking": "Model risk score",
+      "K": 500,
+      "fraud caught": 86,
+      "% of fraud": 0.9052631578947369,
+      "fraud money caught": 11689.870000000003,
+      "% of fraud money": 0.901088101033989,
+      "precision@K": 0.172
+    },
+    {
+      "ranking": "Model risk score",
+      "K": 1000,
+      "fraud caught": 88,
+      "% of fraud": 0.9263157894736842,
+      "fraud money caught": 11691.55,
+      "% of fraud money": 0.9012176001652654,
+      "precision@K": 0.088
+    },
+    {
+      "ranking": "Risk score x Amount",
+      "K": 25,
+      "fraud caught": 14,
+      "% of fraud": 0.14736842105263157,
+      "fraud money caught": 8389.86,
+      "% of fraud money": 0.6467140366266709,
+      "precision@K": 0.56
+    },
+    {
+      "ranking": "Risk score x Amount",
+      "K": 50,
+      "fraud caught": 18,
+      "% of fraud": 0.18947368421052632,
+      "fraud money caught": 8852.72,
+      "% of fraud money": 0.6823925889497157,
+      "precision@K": 0.36
+    },
+    {
+      "ranking": "Risk score x Amount",
+      "K": 100,
+      "fraud caught": 29,
+      "% of fraud": 0.30526315789473685,
+      "fraud money caught": 10736.23,
+      "% of fraud money": 0.827578844158587,
+      "precision@K": 0.29
+    },
+    {
+      "ranking": "Risk score x Amount",
+      "K": 200,
+      "fraud caught": 35,
+      "% of fraud": 0.3684210526315789,
+      "fraud money caught": 11407.11,
+      "% of fraud money": 0.879292163915067,
+      "precision@K": 0.175
+    },
+    {
+      "ranking": "Risk score x Amount",
+      "K": 500,
+      "fraud caught": 39,
+      "% of fraud": 0.4105263157894737,
+      "fraud money caught": 11582.630000000001,
+      "% of fraud money": 0.8928217398208287,
+      "precision@K": 0.078
+    },
+    {
+      "ranking": "Risk score x Amount",
+      "K": 1000,
+      "fraud caught": 42,
+      "% of fraud": 0.4421052631578947,
+      "fraud money caught": 11609.85,
+      "% of fraud money": 0.8949199340787755,
+      "precision@K": 0.042
+    }
+  ]
+}

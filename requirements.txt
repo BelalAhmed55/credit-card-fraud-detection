@@ -1,0 +1,7 @@
+# Runs on free Google Colab (Python 3.10+). Colab already has most of these.
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+imbalanced-learn>=0.12
+matplotlib>=3.7
+kagglehub>=0.3
